@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Производная — наглядное объяснение</title>
+<style>
+  :root {
+    --bg: #0f1220;
+    --card: #1a1f35;
+    --accent: #7c6cff;
+    --accent2: #ff6b9d;
+    --good: #4ade80;
+    --text: #e8eaf6;
+    --muted: #9aa3c7;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'PT Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .hero {
+    text-align: center;
+    padding: 70px 20px 50px;
+    background: radial-gradient(ellipse at top, #2a2f55 0%, var(--bg) 70%);
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p { color: var(--muted); max-width: 600px; margin: 15px auto 0; font-size: 1.1rem; }
+  main { max-width: 900px; margin: 0 auto; padding: 20px; }
+  section {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 30px 34px;
+    margin: 26px 0;
+    box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    transition: transform .25s;
+  }
+  section:hover { transform: translateY(-3px); }
+  h2 {
+    color: var(--accent);
+    margin-bottom: 14px;
+    font-size: 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .badge {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; border-radius: 10px;
+    min-width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .formula {
+    background: #12162b;
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-family: 'Cambria Math', Georgia, serif;
+    font-size: 1.2rem;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  ul { margin: 10px 0 10px 22px; }
+  li { margin: 8px 0; }
+  .plus { color: var(--good); font-weight: 600; }
+  .minus { color: var(--accent2); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #2c3357; }
+  th { color: var(--accent); }
+  tr:hover td { background: #212746; }
+  canvas { width: 100%; border-radius: 12px; background: #12162b; margin-top: 14px; cursor: crosshair; }
+  .hint { color: var(--muted); font-size: .95rem; text-align: center; margin-top: 8px; }
+  .steps { counter-reset: step; }
+  .step {
+    position: relative; padding: 14px 18px 14px 60px;
+    background: #12162b; border-radius: 12px; margin: 10px 0;
+  }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+  footer { text-align: center; color: var(--muted); padding: 30px; font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Производная</h1>
+  <p>Скорость изменения функции — главная идея математического анализа, объяснённая наглядно.</p>
+</header>
+
+<main>
+  <section>
+    <h2><span class="badge">?</span> Что это такое</h2>
+    <p>Производная показывает, <b>как быстро меняется функция</b> в данной точке. Ещё её называют мгновенной скоростью изменения.</p>
+    <div class="formula">
+      f&#8242;(x) = lim<sub>Δx→0</sub> ( f(x + Δx) − f(x) ) / Δx
+    </div>
+    <p>Геометрически производная в точке — это <b>угловой коэффициент касательной</b> к графику функции в этой точке.</p>
+  </section>
+
+  <section>
+    <h2><span class="badge">&#9650;</span> Поиграйте с касательной</h2>
+    <p>Двигайте мышь по графику — в каждой точке показана касательная. Где производная положительная, функция растёт; где отрицательная — убывает.</p>
+    <canvas id="graph" width="830" height="360"></canvas>
+    <div class="hint">f(x) = x&#179; &#8722; 3x. Наведите курсор на график &#8594;</div>
+  </section>
+
+  <section>
+    <h2><span class="badge">5</span> Алгоритм за пять шагов</h2>
+    <div class="steps">
+      <div class="step">Найдите производную f&#8242;(x)</div>
+      <div class="step">Решите уравнение f&#8242;(x) = 0 — это критические точки</div>
+      <div class="step">Отметьте точки на числовой прямой</div>
+      <div class="step">Расставьте знаки f&#8242;(x) на промежутках</div>
+      <div class="step">Сделайте вывод: <span class="plus">+ &#8594; &#8722;</span> максимум, <span class="minus">&#8722; &#8594; +</span> минимум</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="badge">=&#8730;</span> Таблица производных</h2>
+    <table>
+      <tr><th>Функция</th><th>Производная</th></tr>
+      <tr><td>C (константа)</td><td>0</td></tr>
+      <tr><td>x&#8319;</td><td>n&#183;x&#8319;&#8315;&#185;</td></tr>
+      <tr><td>sin x</td><td>cos x</td></tr>
+      <tr><td>cos x</td><td>&#8722;sin x</td></tr>
+      <tr><td>e&#8305;</td><td>e&#8305;</td></tr>
+      <tr><td>ln x</td><td>1 / x</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="badge">&#10003;</span> Пример</h2>
+    <div class="formula">f(x) = x&#179; &#8722; 3x &nbsp;&#8594;&nbsp; f&#8242;(x) = 3x&#178; &#8722; 3</div>
+    <p>Решаем 3x&#178; &#8722; 3 = 0, получаем <b>x = &#177;1</b>.</p>
+    <ul>
+      <li>На (&#8722;&#8734;; &#8722;1) и (1; +&#8734;): f&#8242;(x) &gt; 0 — функция <span class="plus">растёт</span></li>
+      <li>На (&#8722;1; 1): f&#8242;(x) &lt; 0 — функция <span class="minus">убывает</span></li>
+      <li>x = &#8722;1 — точка <b>максимума</b>, x = 1 — точка <b>минимума</b></li>
+    </ul>
+  </section>
+</main>
+
+<footer>Сделано с любовью к математике &#10084;&#65039;</footer>
+
+<script>
+  const canvas = document.getElementById('graph');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const f = x => x*x*x - 3*x;
+  const df = x => 3*x*x - 3;
+  const sx = x => W/2 + x * (W/7);
+  const sy = y => H/2 - y * (H/14);
+
+  function draw(mx) {
+    ctx.clearRect(0, 0, W, H);
+    ctx.strokeStyle = '#3a4270'; ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, sy(0)); ctx.lineTo(W, sy(0));
+    ctx.moveTo(sx(0), 0); ctx.lineTo(sx(0), H);
+    ctx.stroke();
+    ctx.strokeStyle = '#1e2444';
+    for (let i = -3; i <= 3; i++) {
+      ctx.beginPath(); ctx.moveTo(sx(i), 0); ctx.lineTo(sx(i), H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, sy(i*2)); ctx.lineTo(W, sy(i*2)); ctx.stroke();
+    }
+    ctx.strokeStyle = '#7c6cff'; ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (let px = 0; px <= W; px++) {
+      const x = (px - W/2) / (W/7);
+      const py = sy(f(x));
+      px === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    if (mx !== null) {
+      const x = (mx - W/2) / (W/7);
+      const k = df(x), y0 = f(x);
+      ctx.strokeStyle = '#ff6b9d'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(sx(x - 1.2), sy(y0 - 1.2*k));
+      ctx.lineTo(sx(x + 1.2), sy(y0 + 1.2*k));
+      ctx.stroke();
+      ctx.fillStyle = '#ff6b9d';
+      ctx.beginPath(); ctx.arc(sx(x), sy(y0), 6, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = '#e8eaf6'; ctx.font = '15px Segoe UI';
+      ctx.fillText("x = " + x.toFixed(2) + "   f'(x) = " + k.toFixed(2), 15, 26);
+    }
+  }
+  draw(null);
+  canvas.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    draw((e.clientX - r.left) * (W / r.width));
+  });
+  canvas.addEventListener('mouseleave', () => draw(null));
+</script>
+</body>
+</html>
